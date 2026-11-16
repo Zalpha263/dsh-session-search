@@ -11,6 +11,8 @@ matching, yellow highlight of every hit, wrap-around next/previous navigation
 with a match counter, and automatic expansion of folded reasoning/tool cards
 before jumping.
 
+仓库 / Repository: <https://github.com/Zalpha263/dsh-session-search>
+
 ## 位置
 
 搜索框挂在官方扩展点 `conversation.session.header.utilities`（标题行里、会话菜单
@@ -84,7 +86,14 @@ before jumping.
 
 ## 安装
 
-外部插件按 Profile 的 bundle 方式安装：
+最省事的方式是直接从 GitHub 装（走默认分支 HEAD）：
+
+```sh
+dsh plugin --profile desktop add github:Zalpha263/dsh-session-search
+dsh plugin --profile web     add github:Zalpha263/dsh-session-search
+```
+
+手动方式（本地开发时）：
 
 1. 把仓库放到任意目录（例如 `D:\DeepseekPlugin\dsh-session-search`）。
 2. 在目标 Profile 的 `package.json` 增加依赖（本地链接）：
