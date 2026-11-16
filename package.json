@@ -1,0 +1,47 @@
+{
+  "name": "dsh-session-search",
+  "version": "0.2.0",
+  "description": "会话内查找：中间栏标签行右侧的圆角搜索框，输入关键词回车后黄色高亮全部命中，用上/下箭头与命中计数逐个定位；折叠的思考与工具卡片会自动展开。",
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.0-rc.1 <0.3.0-0",
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test/session-search.test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "web-ui",
+    "find",
+    "search",
+    "session",
+    "highlight",
+    "plugin"
+  ],
+  "license": "MIT",
+  "files": [
+    "lib",
+    "test",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "cordis.patch.yml"
+  ]
+}

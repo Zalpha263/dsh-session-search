@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "policy": "dsh-plugin-naming/v1",
+  "plugin": {
+    "namespace": "local",
+    "name": "session-search",
+    "coordinate": "local/session-search",
+    "packageName": "dsh-session-search"
+  },
+  "names": {
+    "pluginNames": ["dsh-session-search"],
+    "loaderIds": ["session-search"],
+    "services": [],
+    "tools": [],
+    "commands": [],
+    "skills": [],
+    "skillProviders": [],
+    "events": [],
+    "settingsNamespaces": [],
+    "routes": []
+  }
+}
