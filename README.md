@@ -81,7 +81,7 @@ before jumping.
 - 插件里没有 `process.platform`、路径或文件系统逻辑，全部是浏览器 API（DOM、`CSS.highlights`、`MutationObserver`、`Event`）。
 - 图标是内联 SVG，不依赖系统字体；文案走官方 locale（zh / en）。
 - 高亮依赖 CSS Custom Highlight API：Chrome / Edge 105+、Safari 17.2+、Firefox 140+ 支持；更旧的浏览器自动降级为"只计数 + 定位"。
-- 两个宿主版本都核对过关键点：桌面端 `0.2.2-rc.3`（`app.asar` 包集）与 `dsh web` 用的 `0.2.0-rc.2`（npm 全局包集）里，`conversation.session.header.utilities` 槽位、`display:contents` 槽位包装层、`hidden="until-found"` 折叠机制、`data-slot` 正文根均存在；正文根优先 `[data-chat-flow]`，旧版本没有该属性时自动退回 `[data-slot="conversation.chat.flow"]`。
+- 关键点按桌面内建运行时 **`0.3.0-rc.1`**（`app.asar`）核对：`conversation.session.header.utilities` 槽位、`display:contents` 槽位包装层（0.3.0 多一层 `[data-slot-item]` 行根，同为布局中性）、`hidden="until-found"` 折叠机制、`data-slot` 正文根均存在；正文根优先 `[data-chat-flow]`，旧版本没有该属性时自动退回 `[data-slot="conversation.chat.flow"]`。与 `0.2.2-rc.3` 做过源码级 diff，结论是一致。
 - 未在 macOS / Linux 真机上运行过（开发机只有 Windows），以上结论来自官方源码/样式规则核对，而非实机验证。
 
 ## 安装
@@ -144,3 +144,11 @@ node --check lib/client.js
 #### KV Cache Impact
 
 无。不构造模型请求，不修改系统提示词或工具清单。
+
+
+## 更新日志
+
+### v0.3.0
+- **适配 DSH 0.3.0-rc.1**：`engines.dsh` 改为 `>=0.3.0-rc.1 <0.4.0-0`。
+- **兼容核对（与 0.2.2-rc.3 源码级 diff，代码零改动）**：`conversation.session.header.utilities` 槽位与空 owner props、`slots.inject` / `register({name,id,order})` 选项、槽位包装层 `display:contents`（0.3.0 多一层 `[data-slot-item]` 行根，同样是布局中性）、`.headerUtilities` 的 flex / gap / 负 order 次序、`[data-chat-flow]` 正文根、`hidden="until-found"` + `beforematch` 折叠机制、locale 四件套，以及 React 19 下只用到的 `createElement` / `useRef` / `useEffect` 子集 —— 全部一致。
+- **验证**：`npm test` 14/14；隔离 0.3.0-rc.1 profile 中客户端产物可正常从 `/plugins` 取到。
