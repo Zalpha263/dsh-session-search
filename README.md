@@ -148,6 +148,9 @@ node --check lib/client.js
 
 ## 更新日志
 
+### v0.3.1
+- **放宽兼容范围**：`engines.dsh` 放宽为 **`>=0.2.0-rc.1 <0.4.0-0`**。本插件只碰客户端契约，`conversation.session.header.utilities`、`conversation.input.overlay`、`locale`、`slots` 在 `0.2.0-rc.1` 均已存在；0.2.2-rc.3 → 0.3.0-rc.1 做过源码级 diff，无变化。
+
 ### v0.3.0
 - **适配 DSH 0.3.0-rc.1**：`engines.dsh` 改为 `>=0.3.0-rc.1 <0.4.0-0`。
 - **兼容核对（与 0.2.2-rc.3 源码级 diff，代码零改动）**：`conversation.session.header.utilities` 槽位与空 owner props、`slots.inject` / `register({name,id,order})` 选项、槽位包装层 `display:contents`（0.3.0 多一层 `[data-slot-item]` 行根，同样是布局中性）、`.headerUtilities` 的 flex / gap / 负 order 次序、`[data-chat-flow]` 正文根、`hidden="until-found"` + `beforematch` 折叠机制、locale 四件套，以及 React 19 下只用到的 `createElement` / `useRef` / `useEffect` 子集 —— 全部一致。
